@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up -  AI Resume Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+  <!-- Apple-style Navigation -->
+  <nav class="global-nav">
+    <div class="nav-content">
+      <a href="index.html" class="nav-logo">AI RESUME</a>
+    </div>
+  </nav>
+
+  <main class="auth-container">
+    <div class="auth-card">
+      <h1 class="auth-title">Create Account</h1>
+      <p class="auth-subtitle">Join thousands of teams using AI Resume.</p>
+      
+      <div id="signupError" class="auth-error">Passwords must match and be 6+ characters.</div>
+
+      <form id="signupForm" class="auth-form">
+        <div class="auth-input-group">
+          <input type="text" id="name" placeholder="Full Name" required>
+        </div>
+        <div class="auth-input-group">
+          <input type="email" id="email" placeholder="name@example.com" required>
+        </div>
+        <div class="auth-input-group">
+          <input type="password" id="password" placeholder="Password" required>
+        </div>
+        <div class="auth-input-group">
+          <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+        </div>
+        <button type="submit" class="primary-btn auth-btn">Continue</button>
+      </form>
+      
+      <div class="auth-footer">
+        <p>Already have an account? <a href="login.html" class="auth-link">Sign In.</a></p>
+      </div>
+    </div>
+  </main>
+  <script src="auth.js"></script>
+</body>
+</html>

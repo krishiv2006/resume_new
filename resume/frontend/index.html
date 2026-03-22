@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+    <title>AI Resume | Smart AI Scanning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <nav class="global-nav">
+    <div class="nav-content">
+      <a href="index.html" class="nav-logo">AI RESUME</a>
+      <div class="nav-links">
+        <a href="index.html" class="active">Analyzer</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+      <div class="nav-action">
+        <a href="login.html" class="nav-btn">Sign In</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="hero">
+    <h1 class="headline">Hire smarter, faster.</h1>
+    <p class="subheadline">Our AI-driven ranking system identifies your top candidates in seconds. Precision matching for modern teams.</p>
+    
+    <div class="analyzer-card">
+      <div class="input-group">
+        <label>Step 1: Upload Resume</label>
+        <div class="upload-zone" id="dropZone">
+          <div class="upload-icon">📄</div>
+          <p id="fileNameDisplay">Drag and drop your PDF here, or click to browse</p>
+          <input type="file" id="resumeFile" accept=".pdf">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Step 2: Job Description</label>
+        <textarea
+          id="jobDesc"
+          placeholder="Paste the job requirements here..."
+        ></textarea>
+      </div>
+
+      <button id="analyzeBtn" class="primary-btn">Start AI Analysis</button>
+    </div>
+
+    <!-- Ranked Results Section -->
+    <div id="resultBox" class="result-card"></div>
+
+    <section class="how-it-works" style="margin-top: 120px; width: 100%; max-width: 1000px;">
+      <h2 style="font-size: 32px; margin-bottom: 48px; text-align: center;">How it works</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px;">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Upload Resume</h3>
+          <p style="color: var(--text-secondary);">Drop your PDF resume into our AI diagnostic engine.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Requirements</h3>
+          <p style="color: var(--text-secondary);">Paste the job description you are targeting.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Rank & Results</h3>
+          <p style="color: var(--text-secondary);">Receive a precision match score and skill breakdown.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Handle file selection display
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('resumeFile');
+    const displayText = document.getElementById('fileNameDisplay');
+
+    dropZone.onclick = () => fileInput.click();
+    
+    fileInput.onchange = () => {
+      handleFiles(fileInput.files);
+    };
+
+    dropZone.ondragover = (e) => {
+      e.preventDefault();
+      dropZone.style.borderColor = "var(--accent-teal)";
+      dropZone.style.background = "rgba(87, 189, 157, 0.08)";
+    };
+
+    dropZone.ondragleave = () => {
+      dropZone.style.borderColor = "rgba(87, 189, 157, 0.3)";
+      dropZone.style.background = "rgba(87, 189, 157, 0.02)";
+    };
+
+    dropZone.ondrop = (e) => {
+      e.preventDefault();
+      dropZone.style.borderColor = "rgba(87, 189, 157, 0.3)";
+      dropZone.style.background = "rgba(87, 189, 157, 0.02)";
+      
+      if (e.dataTransfer.files.length) {
+        fileInput.files = e.dataTransfer.files;
+        handleFiles(e.dataTransfer.files);
+      }
+    };
+
+    function handleFiles(files) {
+      if (files.length) {
+        displayText.innerText = "Selected: " + files[0].name;
+        displayText.style.color = "var(--accent-teal)";
+      }
+    }
+  </script>
+</body>
+</html>

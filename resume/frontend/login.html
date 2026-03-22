@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign In - AI Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+  <!-- Apple-style Navigation -->
+  <nav class="global-nav">
+    <div class="nav-content">
+      <a href="index.html" class="nav-logo">AI RESUME</a>
+    </div>
+  </nav>
+
+  <main class="auth-container">
+    <div class="auth-card">
+      <h1 class="auth-title">Welcome back</h1>
+      <p class="auth-subtitle">Verify your identity to continue to AI Resume.</p>
+      
+      <div id="loginError" class="auth-error">Incorrect email or password.</div>
+
+      <form id="loginForm" class="auth-form">
+        <div class="auth-input-group">
+          <input type="email" id="email" placeholder="Email or Phone Number" required>
+        </div>
+        <div class="auth-input-group">
+          <input type="password" id="password" placeholder="Password" required>
+        </div>
+        <p style="font-size: 12px; color: var(--text-secondary); margin: -8px 0 16px 0; text-align: left;">
+          Hint: Use <b>admin@apple.com</b> / <b>apple123</b>
+        </p>
+        <button type="submit" class="primary-btn auth-btn">Sign In</button>
+      </form>
+      
+      <div class="auth-footer">
+        <p>Don't have an account? <a href="signup.html" class="auth-link">Create yours now.</a></p>
+      </div>
+    </div>
+  </main>
+  <script src="auth.js"></script>
+</body>
+</html>

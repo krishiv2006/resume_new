@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Settings -  AI Resume Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="global-nav">
+    <div class="nav-content">
+      <a href="index.html" class="nav-logo">AI RESUME</a>
+      <div class="nav-links">
+        <a href="index.html">Analyzer</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+      <div class="nav-action">
+        <a href="login.html" class="nav-btn">Sign In</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="dashboard-main">
+    <div class="settings-layout">
+      <aside class="settings-sidebar">
+        <h2 class="settings-nav-title">Settings</h2>
+        <nav class="settings-nav">
+          <a href="#" class="active">Account</a>
+          <a href="#">Security</a>
+          <a href="#">Subscription</a>
+          <a href="#">Notifications</a>
+        </nav>
+      </aside>
+
+      <section class="settings-content">
+        <h1 class="page-title">Personal Information</h1>
+        <p class="auth-subtitle" style="text-align: left; margin-bottom: 40px;">Manage your Apple ID-style profile details.</p>
+
+        <div class="analyzer-card" style="margin-bottom: 32px;">
+          <div class="input-group">
+            <label>Name</label>
+            <input type="text" value="Admin User" id="settingsName">
+          </div>
+          <div class="input-group">
+            <label>Email</label>
+            <input type="email" value="admin@apple.com" id="settingsEmail">
+          </div>
+          <button class="primary-btn" style="width: auto; padding: 10px 24px;">Update Profile</button>
+        </div>
+
+        <h2 style="font-size: 20px; margin-bottom: 16px;">Change Password</h2>
+        <div class="analyzer-card">
+          <div class="input-group">
+            <label>Current Password</label>
+            <input type="password" placeholder="••••••••">
+          </div>
+          <div class="input-group">
+            <label>New Password</label>
+            <input type="password" placeholder="New Password">
+          </div>
+          <button class="primary-btn" style="width: auto; padding: 10px 24px; background: var(--text-primary); color: #000;">Save Password</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>
